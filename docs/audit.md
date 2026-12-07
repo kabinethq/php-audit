@@ -20,10 +20,10 @@ Enable it where you build the panel, with the resources to audit and how many ev
 use Kabinet\Audit\Audit;
 use Kabinet\Audit\Store;
 
-$panel = (new Panel)->resource(ProductResource::class);
-Audit::enable($panel, app(Store::class), [ProductResource::NAME => 20]);
+$kabinet = (new Kabinet)->resource(ProductResource::class);
+Audit::enable($kabinet, app(Store::class), [ProductResource::NAME => 20]);
 
-return $panel->validate();
+return $kabinet->validate();
 ```
 
 The plugin is built on the panel's [plugin hooks](./plugins) alone. On Laravel its service provider is

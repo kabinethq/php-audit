@@ -10,7 +10,7 @@ use Kabinet\Form\Field;
 use Kabinet\Http\HttpError;
 use Kabinet\Http\Request;
 use Kabinet\Http\Response;
-use Kabinet\Panel;
+use Kabinet\Kabinet;
 use Kabinet\RecordChanged;
 use Kabinet\Resource;
 
@@ -22,13 +22,13 @@ use Kabinet\Resource;
 final class Audit
 {
     /** @param  array<string, int>  $limits  events kept per record, by resource name */
-    private function __construct(private readonly Panel $panel, private readonly Store $store, private readonly array $limits) {}
+    private function __construct(private readonly Kabinet $kabinet, private readonly Store $store, private readonly array $limits) {}
 
     /** @param  array<string, int>  $limits  the resources to audit, by name, and how many events a record keeps */
-    public static function enable(Panel $panel, Store $store, array $limits): void
+    public static function enable(Kabinet $kabinet, Store $store, array $limits): void
     {
-        $audit = new self($panel, $store, $limits);
-        $panel->listen($audit->write(...))
+        $audit = new self($kabinet, $store, $limits);
+        $kabinet->listen($audit->write(...))
             ->recordRoute('audit', $audit->history(...))
             ->extendSchema(fn (Resource $resource) => isset($limits[$resource::NAME]) ? ['audit' => true] : []);
     }
@@ -61,7 +61,7 @@ final class Audit
     {
         $user = $request->user;
         isset($this->limits[$name]) || throw new HttpError(404);
-        $resource = $this->panel->get($name, $user);
+        $resource = $this->kabinet->get($name, $user);
         $resource->find($user, $id) ?? throw new HttpError(404);
         $visible = array_map(fn (Field $field) => $field->key, $resource->form()->for($user)->fields());
 
