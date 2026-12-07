@@ -5,8 +5,7 @@ History.
 
 ## Installation
 
-Nothing is on Packagist yet: add a `path` repository for `../audit` as for the other packages
-([Installation](./)), then:
+`kabinet/audit` is part of kabinet Pro, licensed separately. With access to the Pro packages:
 
 ```sh
 composer require kabinet/audit
