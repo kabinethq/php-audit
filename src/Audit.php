@@ -63,7 +63,7 @@ final class Audit
         isset($this->limits[$name]) || throw new HttpError(404);
         $resource = $this->kabinet->get($name, $user);
         $resource->find($user, $id) ?? throw new HttpError(404);
-        $visible = array_map(fn (Field $field) => $field->key, $resource->form()->for($user)->fields());
+        $visible = array_map(fn (Field $field) => $field->key, $resource->extendedForm()->for($user)->fields());
 
         $events = array_map(fn (Event $event) => self::shown($event, $visible), $this->store->events($name, $id));
 
