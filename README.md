@@ -1,24 +1,25 @@
 # kabinet/audit
 
 An audit log for [kabinet](https://kabinethq.com) panels: who changed which record, when and what, shown on the
-record's page as History. Part of kabinet Pro, licensed separately.
+record's page as History.
 
 ## Requirements
 
 - PHP 8.3+
-- `kabinet/core` 0.1; for the Laravel layer, `kabinet/laravel` 0.1 (Laravel 9.52 – 13)
+- `kabinet/core` 0.1
+- An adapter that stores the events: `kabinet/audit-laravel` (Laravel 9.52 – 13) or `kabinet/audit-doctrine`
+  (Doctrine ORM; `kabinet/symfony` wires it). Composer asks for one (`kabinet/audit-adapter`).
 
 ## Install
 
-With access to the kabinet Pro packages:
+Install the adapter for your framework; it brings `kabinet/audit` with it:
 
 ```sh
-composer require kabinet/audit
+composer require kabinet/audit-laravel
 php artisan migrate        # kabinet_audit_events
 ```
 
-On Laravel its service provider is auto-discovered and binds `Kabinet\Audit\Store` to a store in the app's
-database.
+On Symfony, `composer require kabinet/audit-doctrine` and generate a migration for the `AuditEvent` entity.
 
 ## Quick start
 
@@ -40,7 +41,7 @@ deleted in the same transaction. The history is served newest first at
 `GET /kabinet/resources/{resource}/records/{id}/audit`, cut to the fields the user may see.
 
 The plugin uses only the core's public hooks (`listen`, `recordRoute`, `extendSchema`). Outside Laravel, give it
-any `Kabinet\Audit\Store`; on Symfony, `kabinet/symfony` binds the Doctrine one.
+any `Kabinet\Audit\Store`.
 
 ## Learn more
 
@@ -48,4 +49,4 @@ any `Kabinet\Audit\Store`; on Symfony, `kabinet/symfony` binds the Doctrine one.
 
 ## License
 
-kabinet Pro — commercial licence.
+MIT. See [LICENSE](LICENSE).

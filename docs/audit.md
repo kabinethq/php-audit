@@ -5,12 +5,14 @@ History.
 
 ## Installation
 
-`kabinet/audit` is part of kabinet Pro, licensed separately. With access to the Pro packages:
+Install the adapter for your framework; it brings `kabinet/audit` with it:
 
 ```sh
-composer require kabinet/audit
+composer require kabinet/audit-laravel
 php artisan migrate
 ```
+
+On Symfony, install `kabinet/audit-doctrine` instead and add the `AuditEvent` entity's table to your migrations.
 
 Enable it where you build the panel, with the resources to audit and how many events to keep per record:
 
